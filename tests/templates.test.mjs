@@ -1,5 +1,5 @@
 // The four public starters in templates/: the quality starter's example files measure all seven Credits metrics in a local
-// collect, the process starter draws the Spend map's five steps, the compute-list tools build a sheet and copy the catalog
+// collect, the process starter draws the Spend map's six steps, the compute-list tools build a sheet and copy the catalog
 // at a commit, the logins sync copies three files at a commit, and every starter README links only to files that exist and names every file in its folder.
 // No test here starts a network call: sync.sh runs against a stand-in gh.
 import assert from 'node:assert/strict';
@@ -148,12 +148,12 @@ test('quality starter: every input file is fake, from example.com', () => {
 
 // ---- process starter -------------------------------------------------------------------------------------------------------
 
-test('process starter: the Spend map\'s five steps, each scored by a Credits metric the quality starter measures', () => {
+test('process starter: the Spend map\'s six steps, each scored by a Credits metric the quality starter measures', () => {
   const config = json('templates', 'process', 'config.json');
   assert.deepEqual(config.maps, [{ use: 'spend' }]);
   assert.equal(config.docs.maps, 'quality/process/config.json');
   const map = json('maps', 'spend.json');
-  assert.deepEqual(map.steps.map((s) => s.id), ['fresh', 'free', 'read', 'pool', 'idle']);
+  assert.deepEqual(map.steps.map((s) => s.id), ['fresh', 'free', 'read', 'pool', 'failover', 'idle']);
   assert.deepEqual(map.critical_path, map.steps.map((s) => s.id));
   const ids = new Set(packTargets().map((t) => t.id));
   const readme = read('templates', 'process', 'README.md');

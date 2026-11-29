@@ -20,6 +20,7 @@
   "free",
   "read",
   "pool",
+  "failover",
   "idle"
  ],
  "steps": [
@@ -68,6 +69,18 @@
    "gates": [
     "Spend past the included amount waits for the owner's yes (Git Crafter rules/compute.md)"
    ]
+  },
+  {
+   "id": "failover",
+   "name": "Auto-failover",
+   "tools": [
+    "Ordered lane cascade (free pool, subsidized credits, included plan)",
+    "Git Crafter ci-overflow.yml and ci-pool.yml",
+    "$0 hard-stop budgets"
+   ],
+   "rule": "Before a free or included lane hits its stop, automatically route workloads to the next active free or subsidized-credit lane; never fall back to pay-per-credit billing.",
+   "rule_ref": "https://github.com/SoulCraft-Org/git-crafter/blob/main/rules/compute.md",
+   "metric": "credits.idle_replaceable"
   },
   {
    "id": "idle",

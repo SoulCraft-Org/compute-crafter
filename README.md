@@ -37,7 +37,7 @@ Copy one folder.
 | 🗂️ [compute-list](templates/compute-list/README.md) | A sheet and board of your plans |
 | 🔐 [logins](templates/logins/README.md) | A sheet and board of your sign-ins |
 | 📈 [quality](templates/quality/README.md) | Your Quality, Speed and Consumption page, pinned to this pack |
-| 🗺️ [process](templates/process/README.md) | The five-step Spend map on your Process page |
+| 🗺️ [process](templates/process/README.md) | The six-step Spend map on your Process page |
 
 ## Three doors
 
