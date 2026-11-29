@@ -52,7 +52,7 @@
     ]
   ],
   "packs": [
-    "Colorado-Startups/claudius@31476068e317cedfdcb62bf392f5b51c7254dd04"
+    "SoulCraft-Org/codysseus@69a6bd598b206e2697e3dadc7db46204378eb775"
   ],
   "targets": "quality/targets",
   "collectors": "collectors",
