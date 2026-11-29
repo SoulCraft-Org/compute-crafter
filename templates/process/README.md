@@ -14,7 +14,7 @@ flowchart LR
   F["1 Re-read<br/>registry_age_days"] --> R["2 Free first<br/>unclaimed_free"]
   R --> U["3 Read<br/>usage_read_share"]
   U --> P["4 Stay under<br/>actions_pool_used"]
-  P --> A["5 Auto-failover<br/>idle_replaceable"]
+  P --> A["5 Auto-failover<br/>highest_used_share"]
   A --> I["6 Drop idle<br/>idle_replaceable"]
 ```
 
@@ -24,7 +24,7 @@ flowchart LR
 | 2 Free first | `credits.unclaimed_free` | Rows in `inputs/registry/free.json` marked `could_claim`, in the lanes of `claim_lanes` |
 | 3 Read | `credits.usage_read_share` | `inputs/usage.json` against every claimed allowance |
 | 4 Stay under | `credits.actions_pool_used` | The allowance marked `pool: true` and named in `pool_metrics`, with its use in `inputs/usage.json` |
-| 5 Auto-failover | `credits.idle_replaceable` | Ordered switch across free pools and subsidized lanes (`ci-overflow.yml` and `$0` caps) before any limit stops work |
+| 5 Auto-failover | `credits.highest_used_share` | Highest share used across active allowances (`< 80%` goal) before switching to next free pool or subsidized lane (`ci-overflow.yml`) |
 | 6 Drop idle | `credits.idle_replaceable` | Allowances in a lane whose other allowance has used all it includes |
 
 | Key | Set it to |

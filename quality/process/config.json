@@ -157,7 +157,7 @@
      ],
      "rule": "Before a free or included lane hits its stop, automatically route workloads to the next active free or subsidized-credit lane; never fall back to pay-per-credit billing.",
      "rule_ref": "https://github.com/SoulCraft-Org/git-crafter/blob/main/rules/compute.md",
-     "metric": "credits.idle_replaceable"
+     "metric": "credits.highest_used_share"
     },
     {
      "id": "idle",
