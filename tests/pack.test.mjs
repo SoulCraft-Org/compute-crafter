@@ -75,13 +75,14 @@ function fidelity(drop) {
     writeFileSync(join(pack, 'tests', 'fidelity.sh'), script.slice(0, script.indexOf('\n', verdict) + 1));
     writeFileSync(join(pack, 'tests', 'moved.json'), JSON.stringify({ ...moved, source_commit: sha }));
     for (const f of ['ci.yml', 'pages.yml']) {
-      const yml = readFileSync(join(ROOT, '.github', 'workflows', f), 'utf8').replace(/(git-crafter\/[^@\s]+@)[0-9a-f]{40}/g, `$1${sha}`);
+      const yml = readFileSync(join(ROOT, '.github', 'workflows', f), 'utf8').replace(/((?:git-crafter|bastion)\/[^@\s]+@)[0-9a-f]{40}/g, `$1${sha}`);
       mkdirSync(join(pack, '.github', 'workflows'), { recursive: true });
       writeFileSync(join(pack, '.github', 'workflows', f), yml);
     }
     mkdirSync(join(tmp, 'runner'));
-    const env = { ...process.env, RUNNER_TEMP: join(tmp, 'runner'), GIT_CONFIG_COUNT: '1',
-      GIT_CONFIG_KEY_0: `url.file://${eng}.insteadOf`, GIT_CONFIG_VALUE_0: 'https://github.com/SoulCraft-Org/git-crafter' };
+    const env = { ...process.env, RUNNER_TEMP: join(tmp, 'runner'), GIT_CONFIG_COUNT: '2',
+      GIT_CONFIG_KEY_0: `url.file://${eng}.insteadOf`, GIT_CONFIG_VALUE_0: 'https://github.com/SoulCraft-Org/git-crafter',
+      GIT_CONFIG_KEY_1: `url.file://${eng}.insteadOf`, GIT_CONFIG_VALUE_1: 'https://github.com/SoulCraft-Org/bastion' };
     return spawnSync('bash', ['tests/fidelity.sh'], { cwd: pack, env, encoding: 'utf8' });
   } finally {
     rmSync(tmp, { recursive: true, force: true });

@@ -1,8 +1,8 @@
-# Compute Crafter
+# Pylon (`SoulCraft-Org` Building)
 
 ![Open-weight models flow through a guide, a sign-in and a spend stop into the OpenCode Desktop App](assets/hero.svg)
 
-Wire open-weight compute into the OpenCode Desktop App, on free credits and flat subscriptions. Then keep your list, sign-ins and score page. The starters work with any client. This repo promotes only open weights and OpenCode.
+Open-weight compute supply building for [SoulCraft-Org](https://soulcraft.computer/). Wire local models (`Inkling`, `Gemma 4`, `OLMo 3.1`, `DeepSeek`, `Nemotron`), free credits, and `$0` spend stops into OpenCode or any coding peer. Sibling buildings: [tekton](https://github.com/SoulCraft-Org/tekton), [bastion](https://github.com/SoulCraft-Org/bastion), [lighthouse](https://github.com/SoulCraft-Org/lighthouse), [spire](https://github.com/SoulCraft-Org/spire), and [aurelius](https://github.com/SoulCraft-Org/aurelius).
 
 ## [📊 Open the live score page](https://soulcraft-org.github.io/compute-crafter/)
 
