@@ -9,9 +9,10 @@ name: doc-reread
 # Federation with GitHub Actions, read 2026-11-25), then these repo variables, which hold ids and no secret:
 # ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_SERVICE_ACCOUNT_ID, ANTHROPIC_WORKSPACE_ID.
 #
+# Neutral doc re-read workflow: switched off unless DOC_REREAD == 'on'. When switched on, re-reads cited pages.
 # No key is stored. The job asks GitHub for an OIDC token (id-token: write) and tools/doc_reread.mjs exchanges it for a
-# short-lived Anthropic token. The script refuses to run when ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN is set, because the
-# SDKs rank a key above federation. Anthropic models only (Haiku 5.5). Money: the plan's API credit, under a workspace
+# short-lived token. The script refuses to run when ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN is set, because the
+# SDKs rank a key above federation. Legacy Anthropic federation lane; open-weight doc checks run alongside gemini-review.yml. Money: the plan's API credit, under a workspace
 # limit set in the Console below it. A refused call stops the run at that page, with no retry, so it never bills past
 # the limit (rules/compute.md, Money). The script checks out from Git Crafter at the pinned SHA below.
 on:

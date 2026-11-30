@@ -1,7 +1,7 @@
 name: claude-review
 
-# One Claude security review per pull request that changes code or a workflow, posted as one comment whose first line
-# starts "Security review:". security.claude_review_share counts it (quality/targets/github.json).
+# One independent security review per pull request that changes code or a workflow, posted as one comment whose first line
+# starts "Security review:". Paired with gemini-review.yml for multi-vendor neutral auditing.
 # ADVISORY: no ruleset requires this check.
 #
 # Keyless. The job asks GitHub for a short-lived OIDC token and trades it for an Anthropic token through workload
