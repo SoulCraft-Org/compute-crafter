@@ -40,7 +40,7 @@ flowchart LR
 
 | Key | Holds |
 | --- | --- |
-| `plans[].id` | A catalog plan `id`. An id not in the catalog gets a ❔ and is never dropped. A plan whose `models` is `closed` or `mixed` stays off the sheet, board and ladders: open weights only |
+| `plans[].id` | A catalog plan `id`. An id not in the catalog gets a ❔ and is never dropped. A plan whose `models` is `closed` stays off the sheet, board and ladders, while `open` and `mixed` open-weight hubs stay on |
 | `plans[].have` | `true` when you hold the plan |
 | `plans[].status` | `use` (work runs on it), `idle` (held, unused), `want` (to claim) or `skip` |
 | `plans[].notes` | Your words. The sheet prints them as text, never as markup |
