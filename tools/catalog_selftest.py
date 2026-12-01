@@ -91,7 +91,11 @@ def format_file(raw):
             outcome = "ok"
         except CannotCheck:
             outcome = "cannot check"
-        return outcome, (open(path, "rb").read() if os.path.exists(path) else None)
+        data = None
+        if os.path.exists(path):
+            with open(path, "rb") as handle:
+                data = handle.read()
+        return outcome, data
 
 
 def dated(s):

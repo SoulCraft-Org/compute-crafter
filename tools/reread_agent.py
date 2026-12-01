@@ -184,7 +184,7 @@ async def run(token_dir: str) -> int:
     return 1 if result.is_error else 0
 
 
-def self_test() -> int:
+def self_test() -> None:
     """--self-test: hand over to tools/reread_selftest.py, which imports this module (this one never imports it)."""
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     os.execv(sys.executable, [sys.executable, "-E", "-s", os.path.join(root, "tools", "reread_selftest.py")])
@@ -192,7 +192,8 @@ def self_test() -> int:
 
 def main() -> int:
     if sys.argv[1:] == ["--self-test"]:
-        return self_test()
+        self_test()
+        return 0
     token_dir = setup_federation(os.environ.get("RUNNER_TEMP") or tempfile.gettempdir())
     if token_dir is None:
         return 0

@@ -7,8 +7,8 @@ import json
 import os
 import tempfile
 import unittest
+import unittest.mock
 import urllib.error
-from unittest import mock
 
 import reread_agent as agent
 
@@ -25,10 +25,10 @@ class Federation(unittest.TestCase):
     def run_setup(self, env, exchange):
         """setup_federation with the given environment, a fake token and a fake exchange. Returns (result, stdout, urlopen)."""
         out = io.StringIO()
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, env, clear=True), \
-                mock.patch.object(agent, "fetch_identity_token", return_value="fake.jwt.value"), \
-                mock.patch.object(agent.threading, "Thread"), \
-                mock.patch("urllib.request.urlopen", side_effect=exchange) as urlopen, contextlib.redirect_stdout(out):
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict(os.environ, env, clear=True), \
+                unittest.mock.patch.object(agent, "fetch_identity_token", return_value="fake.jwt.value"), \
+                unittest.mock.patch.object(agent.threading, "Thread"), \
+                unittest.mock.patch("urllib.request.urlopen", side_effect=exchange) as urlopen, contextlib.redirect_stdout(out):
             result = agent.setup_federation(tmp)
             if result is not None:
                 self.assertTrue(os.path.isfile(os.path.join(result, "identity-token")))
@@ -59,7 +59,7 @@ class Federation(unittest.TestCase):
             self.run_setup(ENV, urllib.error.URLError("network down"))
 
     def test_exchange_body_and_masking(self):
-        ok = mock.MagicMock()
+        ok = unittest.mock.MagicMock()
         ok.__enter__.return_value = ok
         result, out, urlopen, seen = self.run_setup(ENV, [ok])
         self.assertIsNotNone(result)
@@ -74,7 +74,7 @@ class Federation(unittest.TestCase):
         self.assertEqual(seen["ANTHROPIC_PROFILE"], "default")
 
     def test_main_returns_zero_on_skip_without_the_sdk(self):
-        with mock.patch.dict(os.environ, {}, clear=True), contextlib.redirect_stdout(io.StringIO()):
+        with unittest.mock.patch.dict(os.environ, {}, clear=True), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(agent.main(), 0)
 
 
