@@ -109,7 +109,7 @@ test('the value chart lists paid rows with a multiple, biggest first', () => {
   assert.equal(list.length, want);
 });
 
-test('site/credits/index.html loads plans.json, the pinned three.js and the sister repos', () => {
+test('site/credits/index.html loads plans.json, the pinned three.js and the Pylon repo links', () => {
   const html = read('site/credits/index.html');
   assert.match(html, /data-plans="plans\.json"/);
   const m = /data-three="(https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/three\.js\/(\d+\.\d+\.\d+)\/three\.module\.min\.js)"/.exec(html);
@@ -117,9 +117,9 @@ test('site/credits/index.html loads plans.json, the pinned three.js and the sist
   const [major, minor] = m[2].split('.').map(Number);
   assert.ok(major === 0 && minor >= 160, 'a version old enough to be on cdnjs and past the module-only switch');
   assert.match(html, /name="viewport"/);
-  assert.match(html, /Colorado-Startups\/startup-credits/);
-  assert.match(html, /SoulCraft-Org\/pylon/);
-  assert.doesNotMatch(html, /Colorado-Compute\/compute-credits/);
+  assert.ok(html.includes('https://github.com/SoulCraft-Org/pylon/blob/main/catalog/plans.json'));
+  assert.ok(html.includes('https://github.com/SoulCraft-Org/pylon#two-doors'));
+  assert.equal(html.includes('compute-credits'), false);
   assert.doesNotMatch(html, /three\.js\/(latest|r\d+)\//);
 });
 

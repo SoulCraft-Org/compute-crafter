@@ -7,7 +7,7 @@
 set -euo pipefail
 src=$(node -p 'require("./tests/moved.json").source_commit')
 pin=$(sed -nE 's|.*SoulCraft-Org/bastion/.github/workflows/ci-standard.yml@([0-9a-f]{40}).*|\1|p' .github/workflows/ci.yml)
-pages_pin=$(sed -nE 's|.*SoulCraft-Org/git-crafter/actions/pages@([0-9a-f]{40}).*|\1|p' .github/workflows/pages.yml)
+pages_pin=$(sed -nE 's|.*SoulCraft-Org/bastion/actions/pages@([0-9a-f]{40}).*|\1|p' .github/workflows/pages.yml)
 if [ -z "$pin" ] || [ "$pin" != "$pages_pin" ]; then echo "::error::ci.yml and pages.yml must pin one engine SHA ($pin, $pages_pin)"; exit 1; fi
 
 eng="${RUNNER_TEMP:-$(mktemp -d)}/git-crafter"
