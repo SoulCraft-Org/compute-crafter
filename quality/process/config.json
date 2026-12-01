@@ -67,8 +67,11 @@
   {
    "use": "equip",
    "steps": {
+    "source": {
+     "drop": true
+    },
     "keep": {
-     "rule_ref": "https://code.claude.com/docs/en/plugins/loading"
+     "drop": true
     }
    }
   },
