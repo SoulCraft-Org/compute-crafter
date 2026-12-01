@@ -17,12 +17,12 @@ flowchart LR
 | gpu | 41 | 40 | 9 |
 | inference | 36 | 33 | 15 |
 | hosting | 18 | 18 | 12 |
-| tools | 28 | 28 | 9 |
-| **All** | **170** | **166** | **66** |
+| tools | 30 | 30 | 10 |
+| **All** | **172** | **168** | **67** |
 
 Every row carries `models`: `open`, `closed` or `mixed`. The compute-list starter and the credits collector's catalog age use only `open` rows. The counts below stay whole-catalog.
 
-Counts are by each row's first lane, from `plans.json` as built on 2026-11-24. Rows were read between 2026-11-20 and 2026-11-24.
+Counts are by each row's first lane, from `plans.json` as built on 2026-11-28. Rows were read between 2026-11-20 and 2026-11-28.
 
 ## Commands
 

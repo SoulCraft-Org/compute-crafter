@@ -1,7 +1,7 @@
 {
  "version": 1,
  "about": "Free tiers and plans for compute, CI and AI inference, public fields only. Built by tools/catalog.py; every row names the vendor page it was read on and the date. verified: true means every figure was read on that first-party page on that date; false means it was not re-read since.",
- "checked": "2026-11-24",
+ "checked": "2026-11-28",
  "lanes": [
   "ci",
   "cpu",
@@ -3931,6 +3931,36 @@
    "verified": true
   },
   {
+   "id": "autodesk-fusion-trial",
+   "name": "Autodesk Fusion free trial",
+   "provider": "Autodesk",
+   "provider_hq": "US",
+   "lanes": [
+    "tools"
+   ],
+   "models": "open",
+   "price_month": 0,
+   "currency": "USD",
+   "price_note": "Free commercial trial for 30 days. No dollar value is stated.",
+   "includes": "Evaluate all capabilities and features of Autodesk Fusion for 30 days, excluding Fusion Manage.",
+   "resets": "none",
+   "unit_cost_vs_payg": "No pay-as-you-go rate. Paid subscription required after the 30-day trial.",
+   "card": null,
+   "overage": "stops",
+   "trains_on_data": null,
+   "commercial_use": true,
+   "limits": "Expires automatically after 30 days and cannot be renewed or extended. Fusion Manage is excluded. No Autodesk page read on 2026-11-27 states whether a card is required. Autodesk Fusion for startups requires no previous Fusion subscription.",
+   "source": "https://www.autodesk.com/products/fusion-360/free-trial",
+   "sources_extra": [
+    "https://www.autodesk.com/products/fusion-360/blog/fusion-subscription-types/",
+    "https://www.autodesk.com/free-trials",
+    "https://www.autodesk.com/company/contact-us/office-locations",
+    "https://www.autodesk.com/products/fusion-360/personal"
+   ],
+   "checked": "2026-11-27",
+   "verified": true
+  },
+  {
    "id": "cerebras-code-pro",
    "name": "Cerebras Code Pro",
    "provider": "Cerebras",
@@ -4458,6 +4488,34 @@
     "https://replit.com/pricing"
    ],
    "checked": "2026-11-23",
+   "verified": true
+  },
+  {
+   "id": "rive-cadet",
+   "name": "Rive Cadet",
+   "provider": "Rive",
+   "provider_hq": "US",
+   "lanes": [
+    "tools"
+   ],
+   "models": "closed",
+   "price_month": 17,
+   "currency": "USD",
+   "price_note": "$17 a seat a month billed monthly, or $108 a seat a year paid upfront (rive.app/docs/account-admin/pricing.md, read 2026-11-28). rive.app/pricing shows $9 a seat a month, which is the yearly rate. Up to 3 seats; this plan is one seat.",
+   "includes": "Everything in Free, plus .riv exports without the splash screen, unlimited files, 500 CLI publishes and pushes a month, limited AI Agent use in the Editor, and up to 10 hosted web pages that expire after 30 days (rive.app/pricing, read 2026-11-28). Runtimes are MIT with no runtime fees.",
+   "resets": "monthly",
+   "unit_cost_vs_payg": "No pay-as-you-go rate. AI Agent top-up credits exist separately.",
+   "card": true,
+   "overage": "unknown",
+   "trains_on_data": false,
+   "commercial_use": true,
+   "limits": "3 seats max. The terms rule out training the AI Features' LLMs on user content, but allow use of anonymized inputs to improve the service (rive.app/docs/legal/terms-of-service, read 2026-11-28). Cancellation takes effect at the end of the billing period, with no refund.",
+   "source": "https://rive.app/docs/account-admin/pricing.md",
+   "sources_extra": [
+    "https://rive.app/pricing",
+    "https://rive.app/docs/legal/terms-of-service"
+   ],
+   "checked": "2026-11-28",
    "verified": true
   },
   {
