@@ -4,9 +4,9 @@
 
 Open-weight compute supply building for [SoulCraft-Org](https://soulcraft.computer/). Wire local models (`Inkling`, `Gemma 4`, `OLMo 3.1`, `DeepSeek`, `Nemotron`), free credits, and `$0` spend stops into OpenCode or any coding peer. Sibling buildings: [tekton](https://github.com/SoulCraft-Org/tekton), [bastion](https://github.com/SoulCraft-Org/bastion), [lighthouse](https://github.com/SoulCraft-Org/lighthouse), [spire](https://github.com/SoulCraft-Org/spire), and [aurelius](https://github.com/SoulCraft-Org/aurelius).
 
-## [📊 Open the live score page](https://soulcraft-org.github.io/compute-crafter/)
+## [📊 Open the live score page](https://soulcraft-org.github.io/pylon/) · [💳 Credits Explorer](https://soulcraft-org.github.io/pylon/credits/)
 
-[![172 plans](https://img.shields.io/badge/plans-172-0b5fc4)](catalog/README.md) ![6 lanes](https://img.shields.io/badge/lanes-6-0b5fc4) [![66 sign-in vendors](https://img.shields.io/badge/sign--in_vendors-66-0b5fc4)](catalog/logins.json) ![168 verified](https://img.shields.io/badge/verified-168-2ea44f) [![4 starters](https://img.shields.io/badge/starters-4-c4572b)](#starters) [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-555)](LICENSE)
+[![172 plans](https://img.shields.io/badge/plans-172-0b5fc4)](catalog/README.md) ![6 lanes](https://img.shields.io/badge/lanes-6-0b5fc4) [![66 sign-in vendors](https://img.shields.io/badge/sign--in_vendors-66-0b5fc4)](catalog/logins.json) ![167 verified](https://img.shields.io/badge/verified-167-2ea44f) [![4 starters](https://img.shields.io/badge/starters-4-c4572b)](#starters) [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-555)](LICENSE)
 
 ```mermaid
 flowchart LR
@@ -39,12 +39,11 @@ Copy one folder.
 | 📈 [quality](templates/quality/README.md) | Your Quality, Speed and Consumption page, pinned to this pack |
 | 🗺️ [process](templates/process/README.md) | The six-step Spend map on your Process page |
 
-## Three doors
+## Two doors
 
 | Door | Holds |
 | --- | --- |
-| 🔌 [compute-crafter](https://github.com/SoulCraft-Org/compute-crafter) | This repo |
-| 💳 [compute-credits](https://github.com/Colorado-Compute/compute-credits) | The plan catalog and its Credits Explorer. [catalog/](catalog/README.md) here is a pinned copy |
+| 🔌 [pylon](https://github.com/SoulCraft-Org/pylon) | This repo: canonical [plan catalog](catalog/README.md), [3D Credits Explorer](https://soulcraft-org.github.io/pylon/credits/), provider guides and starters |
 | 🚀 [startup-credits](https://github.com/Colorado-Startups/startup-credits) | Startup programs |
 
 ## Folder map
@@ -52,18 +51,18 @@ Copy one folder.
 | Folder | Holds |
 |---|---|
 | `assets/` | Hero image, social preview |
-| `catalog/` | Pinned plans, sign-ins |
+| `catalog/` | Plan catalog, sign-ins, setup template |
 | `collectors/` | Credits collector |
 | `docs/` | Spend notes, handoffs, spec |
 | `guides/` | Provider guides, checklist, CI guides |
 | `ideals/` | The Credits tab's ideals |
 | `maps/` | The spend map |
 | `quality/` | Quality config, targets, process maps |
-| `site/` | The wiring map page |
+| `site/` | Wiring map and 3D Credits Explorer |
 | `targets/` | The Credits tab's targets |
 | `templates/` | The four starters |
-| `tests/` | Pin, logins, pack tests |
-| `tools/` | Lint and private-terms scan |
+| `tests/` | Explorer, logins, pack tests |
+| `tools/` | Catalog, re-read agent, lint and privacy checks |
 
 ## Rules every page follows
 

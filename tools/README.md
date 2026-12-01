@@ -8,6 +8,8 @@ Python checks that guard this repo's text. Each is one file.
 | `tools/voice_rules.json` | The generic rule shapes `voice_lint.py` reads. Private names never go here | `voice_lint.py --rules` |
 | `tools/private_terms.py` | Scans every tracked file for the private-terms list and prints each hit as `path:line` only | [private-terms.yml](../.github/workflows/private-terms.yml) |
 | `tools/claude_review.py` | Sends one pull request's diff to Claude once and posts a "Security review:" comment | [claude-review.yml](../.github/workflows/claude-review.yml) |
+| `tools/catalog.py` | Builds, formats and validates `catalog/plans.json` (`--self-test`, `--check`, `--format`, `merge`) | [ci.yml](../.github/workflows/ci.yml) |
+| `tools/reread_agent.py` | Weekly keyless re-read agent for stale rows in `catalog/plans.json` (`--self-test`) | [catalog-reread.yml](../.github/workflows/catalog-reread.yml) |
 
 ```mermaid
 flowchart LR
