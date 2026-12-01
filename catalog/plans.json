@@ -1,7 +1,7 @@
 {
  "version": 1,
  "about": "Free tiers and plans for compute, CI and AI inference, public fields only. Built by tools/catalog.py; every row names the vendor page it was read on and the date. verified: true means every figure was read on that first-party page on that date; false means it was not re-read since.",
- "checked": "2026-11-28",
+ "checked": "2026-11-30",
  "lanes": [
   "ci",
   "cpu",
@@ -3033,8 +3033,8 @@
     "https://docs.ollama.com/cloud/faq",
     "https://docs.ollama.com/cloud/models"
    ],
-   "checked": "2026-11-20",
-   "verified": true
+   "checked": "2026-11-30",
+   "verified": false
   },
   {
    "id": "ollama-pro",

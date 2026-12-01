@@ -89,7 +89,7 @@ jobs:
         with:
           node-version: 26
 
-      - uses: SoulCraft-Org/git-crafter/actions/pages@feedd40e028a73d4eca485d455bdd20b8fa21a5a # v7.2.0
+      - uses: SoulCraft-Org/bastion/actions/pages@feedd40e028a73d4eca485d455bdd20b8fa21a5a # v7.2.0
         with:
           pages: process quality
           config: quality/process/config.json
@@ -97,10 +97,12 @@ jobs:
           # On main only, so a pull request builds with none and those metrics read not measured there.
           admin-read-token: ${{ github.ref == 'refs/heads/main' && steps.quality-reader.outputs.token || '' }}
 
-      # The Wiring map: site/map.html reads site/wiring.json. Copied in after the action builds, so the privacy gate
-      # below checks it with the rest of quality/dist.
-      - name: Add the Wiring map
-        run: cp -R site/. quality/dist/
+      # The Wiring map (site/map.html) and 3D Credits Explorer (site/credits/). Copied in after the action builds,
+      # so the privacy gate below checks them with the rest of quality/dist.
+      - name: Add the Wiring map and Credits Explorer
+        run: |
+          cp -R site/. quality/dist/
+          cp catalog/plans.json quality/dist/credits/plans.json
 
       # The run the page is drawn from: CI mode, no local-only value, no home path or email, no private term.
       # Every file the deploy uploads, quality/dist, gets the same home path and email checks.

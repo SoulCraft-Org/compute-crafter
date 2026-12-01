@@ -33,15 +33,20 @@ jobs:
         targets/**
         templates/**
         quality/**
+        site/**
         pack.json
         **/*.md
         .github/workflows/ci.yml
         .github/workflows/pages.yml
+        .github/workflows/catalog-reread.yml
         .github/dependabot.yml
       node-version: "26"
       short: |
         python3 -I tools/voice_lint.py --self-test
         git ls-files -z '*.md' | xargs -0 python3 -I tools/voice_lint.py --rules tools/voice_rules.json
+        python3 -I tools/catalog.py --self-test
+        python3 -I tools/catalog.py --check
+        python3 -I tools/reread_agent.py --self-test
         node --test tests/*.test.mjs
         # Fidelity of the moved Credits files, then their own tests beside the engine at this pin (tests/engine-tests.sh).
         # Seconds of work, so it runs in the short job on ubuntu-slim, not in a 2-core standard job.

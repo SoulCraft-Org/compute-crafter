@@ -30,7 +30,7 @@ Wire open-weight compute into the OpenCode Desktop App, on free credits and flat
 
 | Not | Why |
 |---|---|
-| Editing plan rows | They are edited in compute-credits. `catalog/` is a pinned copy |
+| Editing private or PAYG rows | Public catalog rows live in `catalog/plans.json` directly (`--check` validates them). Private usage and PAYG spend stay out |
 | Holding accounts, keys or balances | Vendor facts only |
 | Guides for closed models or their clients, such as Claude Desktop | The repo promotes open weights and OpenCode. Starters may serve any client |
 
